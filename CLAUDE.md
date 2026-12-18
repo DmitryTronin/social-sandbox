@@ -1,28 +1,10 @@
-# react-app-1
+# Social Sandbox
 
-A React + TypeScript tweet viewer app built with Vite.
+Go 1.22+ tweet viewer. The application uses only the Go standard library.
 
-## Tech Stack
+- `main.go` serves the page and embedded avatars over HTTP.
+- `tweets.go` defines the sample feed and reaction labels.
+- `index.html` contains the Go HTML template, styles, and page-local button handling.
+- `public/avatars/` holds the SVG images.
 
-- React 18
-- TypeScript 5
-- Vite 5
-- Path alias: `@/` → `src/`
-
-## Project Structure
-
-```
-src/
-  components/    # React components (e.g. Tweet.tsx)
-  types/         # TypeScript interfaces (e.g. tweet.ts)
-  App.tsx        # Root component
-  main.tsx       # Entry point
-```
-
-## Commands
-
-```bash
-npm run dev      # Start dev server
-npm run build    # Type-check + build
-npm run preview  # Preview production build
-```
+Run with `go run .`, test with `go test ./...`, and build with `go build .`.

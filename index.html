@@ -4,9 +4,71 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Social Sandbox</title>
+    <style>
+      .tweet {
+        display: flex;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e1e8ed;
+      }
+      .tweet img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background-color: #f0f0f0;
+      }
+      .tweet-body { flex: 1; min-width: 0; }
+      .tweet-header { display: flex; align-items: center; gap: 4px; }
+      .name { font-weight: 700; }
+      .handle { color: #536471; }
+      .tweet-text { margin: 4px 0 8px; }
+      .tweet-actions { display: flex; gap: 24px; }
+      .tweet-actions button {
+        background: none;
+        border: none;
+        color: #536471;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] { font-weight: 700; }
+      .retweet[aria-pressed="true"] { color: #00ba7c; }
+      .like[aria-pressed="true"] { color: #f91880; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="app">
+      <h1>Tweet Viewer</h1>
+      {{range .}}
+      <article class="tweet" data-id="{{.ID}}">
+        <img src="{{.Author.AvatarURL}}" alt="{{.Author.Name}}" />
+        <div class="tweet-body">
+          <div class="tweet-header">
+            <span class="name">{{.Author.Name}}</span>
+            <span class="handle">@{{.Author.Handle}}</span>
+          </div>
+          <p class="tweet-text">{{.Text}}</p>
+          <div class="tweet-actions">
+            <button type="button">Reply ({{.Replies}})</button>
+            {{with .Retweet}}
+            <button type="button" class="retweet" aria-pressed="{{.Pressed}}" data-alternate="{{.Alternate}}">{{.Label}}</button>
+            {{end}}
+            {{with .Like}}
+            <button type="button" class="like" aria-pressed="{{.Pressed}}" data-alternate="{{.Alternate}}">{{.Label}}</button>
+            {{end}}
+          </div>
+        </div>
+      </article>
+      {{end}}
+    </main>
+    <script>
+      for (const button of document.querySelectorAll('button[aria-pressed]')) {
+        button.addEventListener('click', () => {
+          const previous = button.textContent;
+          button.textContent = button.dataset.alternate;
+          button.dataset.alternate = previous;
+          button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+        });
+      }
+    </script>
   </body>
 </html>
